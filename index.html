@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yours Wealth — Investment Baskets</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png"><title>Yours Wealth — Investment Baskets</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141a3a;--ind:#4f1fe0;--vio:#9b7bfd;--lav:#aaa8fb;--mist:#f4f3ff;--line:#e5e3f7;--mut:#6b7094;--ok:#16a37f;--bad:#e5484d;--r:18px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -118,8 +118,8 @@ main{padding:20px 14px 90px}.top h2{font-size:30px}.top .btn{padding:11px 18px;f
 .card table{min-width:520px}.rb{font-size:12.5px}.rb b{font-size:12.5px}
 .mod>div{padding:24px;border-radius:26px}}
 @media(max-width:420px){.g4{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav .btn{font-size:12px;padding:9px 13px}}
-.box{width:80%;height:58%;bottom:20px}.chip{white-space:nowrap}</style></head><body>
-<nav class="nav"><img src="logo.jpeg" alt="Yours Wealth"><span class="sp"></span><a href="#problem">The problem</a><a href="#how">How it works</a><button class="btn pri" onclick="launch()">Launch Interactive Demo</button></nav>
+.box{width:80%;height:58%;bottom:20px}.chip{white-space:nowrap}.nav{background:#fff}.nav img{height:38px;width:auto}.side img{height:auto;width:100%;max-width:190px;padding:10px 14px}</style></head><body>
+<nav class="nav"><img src="logo.png" alt="Yours Wealth"><span class="sp"></span><a href="#problem">The problem</a><a href="#how">How it works</a><button class="btn pri" onclick="launch()">Launch Interactive Demo</button></nav>
 
 <section class="hero"><div><h1><span class="ln">Your Goals.</span><span class="ln">Our Baskets.</span><span class="ln g">Your Wealth.</span></h1>
 <p>Invest with clarity. Grow with confidence. Let intelligently structured investment baskets simplify your wealth creation journey.</p>
@@ -183,7 +183,7 @@ const mini=fs=>`<div class="mini">${fs.map((x,i)=>`<i style="width:${x[2]}%;back
 const alloc=b=>{const e=b.fs.reduce((a,x)=>a+x[2]*x[3],0);return Math.round(e)+'% equity-oriented'};
 /* ---------- app router ---------- */
 let cur='overview';
-function go(v,a){cur=v;$('#side').innerHTML='<img src="logo.jpeg" alt="Yours Wealth">'+NAV.map(n=>`<button class="${n[0]==v||(v=='detail'&&n[0]=='explore')||(v=='create'&&n[0]=='explore')||(v=='goals'&&n[0]=='my')?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')+'<button class="ex" onclick="exit()">← Back to website</button>';
+function go(v,a){cur=v;$('#side').innerHTML='<img src="logo.png" alt="Yours Wealth">'+NAV.map(n=>`<button class="${n[0]==v||(v=='detail'&&n[0]=='explore')||(v=='create'&&n[0]=='explore')||(v=='goals'&&n[0]=='my')?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')+'<button class="ex" onclick="exit()">← Back to website</button>';
 const h=V[v](a);$('#main').innerHTML=`<div class="view">${h[0]}</div>`;$('#main').scrollTop=0;count();setTimeout(()=>{h[1]&&h[1]();document.querySelectorAll('.prog i').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('.ring').forEach(e=>e.style.setProperty('--p',e.dataset.p))},60)}
 const head=(t,s,r='')=>`<div class="top"><div><h2>${t}</h2><small>${s}</small></div>${r}</div>`;
 const disc='<p class="note">Sample funds and figures are fictional and illustrative. Returns are not guaranteed; past performance does not indicate future results.</p>';
